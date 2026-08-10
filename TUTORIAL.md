@@ -145,6 +145,59 @@ Button → context.read<CheckInBloc>().add(ChildCheckedIn())
 Bloc   → BlocBuilder<CheckInBloc, CheckInState> → rebuilt UI
 ```
 
+### What happens when staff press **Check in**
+
+This is the same pattern shown in the Bloc diagram, using this app's actual files:
+
+```mermaid
+flowchart LR
+    A[main.dart] -->|creates and provides| B[CheckInBloc]
+    A --> C[CheckInScreen]
+    C -->|staff presses Check in| D[Check in button]
+    D -->|adds| E[ChildCheckedIn event]
+    E -->|handled by| B
+    B -->|emits| F[CheckInState<br/>childrenCheckedIn + 1]
+    F -->|BlocBuilder listens and rebuilds| C
+    C --> G[New child card appears]
+```
+
+Read it from left to right:
+
+1. `main.dart` creates one `CheckInBloc` inside `BlocProvider` and opens `CheckInScreen`.
+2. The staff member taps the **Check in** button on `CheckInScreen`.
+3. The button sends `ChildCheckedIn` to the Bloc. The button does not change the number itself.
+4. `CheckInBloc` handles that event, adds one to the existing count, and emits a new `CheckInState`.
+5. `BlocBuilder` notices the new state and rebuilds the relevant part of `CheckInScreen`.
+6. The count changes and `GridView.builder` creates one more child card.
+
+The other two actions use the same loop:
+
+| Button | Event | New state |
+| --- | --- | --- |
+| Check in | `ChildCheckedIn` | Count increases by 1. |
+| Check out | `ChildCheckedOut` | Count decreases by 1, never below 0. |
+| Reset | `CheckInReset` | Count becomes 0 and the cards disappear. |
+
+### The bigger Bloc architecture picture
+
+![Bloc architecture: UI sends events to Bloc; Bloc returns states to UI; Bloc requests data and receives responses.](docs/images/bloc-architecture-overview.png)
+
+Image based on the [official Bloc architecture guide](https://bloclibrary.dev/architecture/).
+
+The picture shows a larger app with three parts:
+
+```text
+UI  →  Bloc  →  Data
+↑       ↓        ↑
+└─ states ────── responses
+```
+
+- **UI** is the screen, buttons, and cards. In this app, that is `CheckInScreen`.
+- **Bloc** handles an event and decides which state comes next. In this app, that is `CheckInBloc`.
+- **Data** is where a larger app gets or saves information: a database, web API, or local storage.
+
+This check-in app does not have a data layer yet. It keeps the number only in memory, so closing the app returns it to zero. Later, when you save real child names, add a repository and data provider between `CheckInBloc` and the database or API. The UI should still talk only to the Bloc; it should not call the database directly.
+
 `context.read<CheckInBloc>()` finds the Bloc that `main.dart` provided. `.add(...)` sends it an event.
 
 `BlocBuilder` gets the latest `CheckInState`. The screen uses `state.childrenCheckedIn` for both the big number and `GridView.builder`:
