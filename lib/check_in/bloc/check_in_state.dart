@@ -1,4 +1,3 @@
-
 // STATE
 // -----
 // A state is a snapshot of the data the screen needs to show at one moment.

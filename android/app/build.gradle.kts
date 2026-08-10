@@ -23,6 +23,11 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // Patrol's Android instrumentation runner discovers and launches the
+        // Dart tests from patrol_test/ on a device or emulator.
+        testInstrumentationRunner = "pl.leancode.patrol.PatrolJUnitRunner"
+        testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }
 
     buildTypes {
@@ -32,6 +37,17 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    // Starts every Patrol test with fresh app data. This prevents one test's
+    // check-in count from leaking into another test.
+    testOptions {
+        execution = "ANDROIDX_TEST_ORCHESTRATOR"
+    }
+}
+
+dependencies {
+    // Android Test Orchestrator is required for the isolated Android setup.
+    androidTestUtil("androidx.test:orchestrator:1.5.1")
 }
 
 kotlin {

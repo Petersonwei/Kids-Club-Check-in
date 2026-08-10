@@ -6,15 +6,13 @@ import 'package:kids_club_check_in/main.dart';
 void main() {
   // `testWidgets` creates a fake Flutter screen where we can test taps and
   // visible text without opening a real emulator or browser.
-  testWidgets('staff can check in, check out, and reset children',
-      (WidgetTester tester) async {
+  testWidgets('staff can check in, check out, and reset children', (
+    WidgetTester tester,
+  ) async {
     // `pumpWidget` builds the app for the test. CheckInScreen needs a
     // BlocProvider above it, just like it does when main.dart runs the app.
     await tester.pumpWidget(
-      BlocProvider(
-        create: (_) => CheckInBloc(),
-        child: const KidsClubApp(),
-      ),
+      BlocProvider(create: (_) => CheckInBloc(), child: const KidsClubApp()),
     );
 
     // `expect` checks that something is true. `find.text` looks for text

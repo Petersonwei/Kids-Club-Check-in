@@ -37,6 +37,8 @@ dependencies:
   flutter_bloc: ^9.1.1
 
 dev_dependencies:
+  # Patrol runs end-to-end tests on a real device or emulator.
+  patrol: ^4.8.0
   flutter_test:
     sdk: flutter
 
@@ -59,6 +61,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/kid-check-in.jpg
+
+# Patrol's CLI reads this section when it builds and runs the Android test app.
+patrol:
+  app_name: Kids Club Check-in
+  android:
+    package_name: com.example.kids_club_check_in
+  ios:
+    bundle_id: com.example.kidsClubCheckIn
 
   # To add assets to your application, add an assets section, like this:
   # assets:

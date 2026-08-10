@@ -1,4 +1,3 @@
-
 // EVENTS
 // ------
 // An event describes something the user did. Events do not contain UI widgets
