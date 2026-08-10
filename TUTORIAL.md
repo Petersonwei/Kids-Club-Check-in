@@ -151,24 +151,26 @@ This is the same pattern shown in the Bloc diagram, using this app's actual file
 
 ```mermaid
 flowchart LR
-    A[main.dart] -->|creates and provides| B[CheckInBloc]
-    A --> C[CheckInScreen]
-    C -->|staff presses Check in| D[Check in button]
-    D -->|adds| E[ChildCheckedIn event]
-    E -->|handled by| B
-    B -->|emits| F[CheckInState<br/>childrenCheckedIn + 1]
-    F -->|BlocBuilder listens and rebuilds| C
-    C --> G[New child card appears]
+    UI([UI<br/>CheckInScreen])
+    B{{Bloc<br/>CheckInBloc}}
+    D[Data<br/>Future repository, database, or API]
+
+    UI -->|events<br/>ChildCheckedIn<br/>ChildCheckedOut<br/>CheckInReset| B
+    B -->|states<br/>CheckInState| UI
+    B -.->|future request| D
+    D -.->|future response| B
 ```
 
 Read it from left to right:
 
 1. `main.dart` creates one `CheckInBloc` inside `BlocProvider` and opens `CheckInScreen`.
 2. The staff member taps the **Check in** button on `CheckInScreen`.
-3. The button sends `ChildCheckedIn` to the Bloc. The button does not change the number itself.
+3. The UI sends `ChildCheckedIn` to the Bloc. The button does not change the number itself.
 4. `CheckInBloc` handles that event, adds one to the existing count, and emits a new `CheckInState`.
-5. `BlocBuilder` notices the new state and rebuilds the relevant part of `CheckInScreen`.
+5. The Bloc sends the state back to the UI. `BlocBuilder` notices it and rebuilds the relevant part of `CheckInScreen`.
 6. The count changes and `GridView.builder` creates one more child card.
+
+The dashed **Data** arrows are future work. The current app has no database or API, so `CheckInBloc` currently changes the count in memory only.
 
 The other two actions use the same loop:
 
