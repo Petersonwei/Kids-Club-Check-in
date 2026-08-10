@@ -37,17 +37,6 @@ class CheckInScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(24),
                   child: Column(
                     children: [
-                      // Image.asset = load one image bundled in the app's
-                      // assets folder. ClipOval = display that image as a circle.
-                      ClipOval(
-                        child: Image.asset(
-                          'assets/kid-check-in.jpg',
-                          width: 96,
-                          height: 96,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
                       Text(
                         '$count',
                         style: Theme.of(context).textTheme.displayLarge,
@@ -89,10 +78,17 @@ class CheckInScreen extends StatelessWidget {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                // Icon = a built-in Material Design picture.
-                                // Unlike the main photo, it can repeat safely
-                                // to represent every child in the count.
-                                const Icon(Icons.child_care, size: 48),
+                                // Image.asset = load the bundled child photo.
+                                // It appears once on each child card so staff
+                                // can see a visual card for every check-in.
+                                ClipOval(
+                                  child: Image.asset(
+                                    'assets/kid-check-in.jpg',
+                                    width: 64,
+                                    height: 64,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
                                 const SizedBox(height: 8),
                                 Text('Child $childNumber'),
                                 const Text('Checked in'),
